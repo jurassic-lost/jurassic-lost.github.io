@@ -1,4 +1,7 @@
-import type { PlayerSession } from '../profile/session';
+import type { JournalMode, JournalState } from '../progress/journal';
+
+/** Lo mínimo que necesita la pantalla (una PlayerSession o una partida guardada). */
+export interface JournalSource { journal: JournalState; mode: JournalMode }
 import { EXPEDITIONS, SPECIES } from '../progress/catalog';
 import { availableExpeditions, expeditionProgress, suggestedExpeditions } from '../progress/journal';
 
@@ -8,7 +11,7 @@ const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 export type JournalTab = 'dinopedia' | 'expeditions';
 
 /** Pantalla del diario: Dinopedia (fichas de especies) y tablero de expediciones. */
-export function showJournal(session: PlayerSession, tab: JournalTab, onClose?: () => void) {
+export function showJournal(session: JournalSource, tab: JournalTab, onClose?: () => void) {
   const screen = $('journal-screen');
   const render = (t: JournalTab) => {
     $('tab-dinopedia').classList.toggle('active', t === 'dinopedia');
@@ -25,7 +28,7 @@ export function showJournal(session: PlayerSession, tab: JournalTab, onClose?: (
   screen.classList.remove('hidden');
 }
 
-function dinopedia(session: PlayerSession) {
+function dinopedia(session: JournalSource) {
   const sp = session.journal.species;
   const seen = SPECIES.filter((s) => sp[s.id]).length, doc = SPECIES.filter((s) => sp[s.id] === 'documented').length;
   const cards = SPECIES.map((s) => {
@@ -48,7 +51,7 @@ function dinopedia(session: PlayerSession) {
     <div class="dino-grid">${cards}</div>`;
 }
 
-function expeditions(session: PlayerSession) {
+function expeditions(session: JournalSource) {
   const s = session.journal, mode = session.mode;
   const sugg = suggestedExpeditions(s, mode);
   const avail = availableExpeditions(s, mode).filter((q) => !sugg.includes(q));

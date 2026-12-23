@@ -121,6 +121,16 @@ const lookAtTriceratops = (page, dist = 16) => page.evaluate((dist) => {
   const errors1 = [...page.errors];
   await ctx.close();
   ({ ctx, page } = await open(dir));
+  // Menú principal (campamento): nivel y tarjetas con el progreso guardado.
+  await page.waitForSelector('#hub-side:not(.hidden)');
+  const hubInfo = await page.textContent('#hub-dinopedia-info');
+  check('El menú muestra la Dinopedia con 1 especie', hubInfo.includes('1 de 10'), hubInfo);
+  check('El menú muestra el nivel', /Nivel \d+/.test(await page.textContent('#hub-level')));
+  await page.click('#hub-dinopedia');
+  check('La tarjeta Dinopedia del menú abre la ficha', (await page.textContent('#journal-body')).includes('Ficha completa'));
+  await page.screenshot({ path: `${SHOTS}/j0-menu-dinopedia.png` });
+  await page.click('#journal-back');
+  await page.screenshot({ path: `${SHOTS}/j0-menu.png` });
   await startAndSkipIntro(page);
   const j3 = await journal(page);
   const xp3 = await xp(page);

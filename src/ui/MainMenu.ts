@@ -10,6 +10,15 @@ import { MISSIONS } from '../core/Objectives';
 import { levelFor } from '../profile/experience';
 import { regionName } from '../world/regions';
 import { CharacterPreview } from './CharacterPreview';
+import { showJournal } from './JournalScreen';
+import { SPECIES, speciesByGameName } from '../progress/catalog';
+import { adoptLegacyDiscoveries, hydrateJournal, suggestedExpeditions } from '../progress/journal';
+
+/** Diario de una partida guardada (sin modificarla), con lo descubierto en partidas antiguas. */
+function journalOf(sv: GameSave | null) {
+  const legacy = (sv?.stats.dinosDiscovered ?? []).map((n) => speciesByGameName(n)?.id).filter((x): x is string => !!x);
+  return adoptLegacyDiscoveries(hydrateJournal(sv?.journal), legacy, sv?.progress.unlockedRegions ?? []);
+}
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const LAST_KEY = 'jurassic-lost-last-profile';
@@ -72,7 +81,9 @@ export class MainMenu {
     $('btn-continue').classList.toggle('hidden', !a);
     $('btn-open-world').classList.toggle('hidden', !a);
     $('btn-genesis').classList.toggle('hidden', !a);
-    $('btn-character').textContent = a ? 'MI PERSONAJE' : 'MI PERSONAJE';
+    // Con un perfil, el menú es un «campamento»: aventura a la izquierda, nivel y tarjetas a la derecha.
+    $('menu-main').classList.toggle('hub-on', !!a);
+    $('hub-side').classList.toggle('hidden', !a);
     $('btn-new').classList.toggle('primary', !a);
     if (a) {
       $<HTMLImageElement>('welcome-img').src = this.thumbs.snapshot(a.profile.appearance);
@@ -81,7 +92,18 @@ export class MainMenu {
       $('welcome-region').textContent = `📍 Región: ${sv ? regionName(sv.world.region) : 'Claro inicial'}`;
       $('welcome-mission').textContent = `🎯 Misión: ${sv ? missionName(sv) : 'Primeros pasos'}`;
       $('welcome-saved').textContent = `💾 Último guardado: ${sv && sv.savedAt ? formatDate(sv.savedAt) : 'todavía no hay partida'}`;
-      $('btn-continue').textContent = sv && sv.savedAt ? '📖 HISTORIA: CONTINUAR' : '📖 HISTORIA: COMENZAR';
+      $('btn-continue').textContent = sv && sv.savedAt ? '▶ CONTINUAR AVENTURA' : '▶ COMENZAR AVENTURA';
+      $<HTMLImageElement>('hub-char-img').src = $<HTMLImageElement>('welcome-img').src;
+      const lv = levelFor(sv?.stats.xp ?? 0);
+      $('hub-level').textContent = `Nivel ${lv.level}`;
+      $('hub-level-xp').textContent = `${lv.into} / ${lv.next} XP`;
+      $('hub-level-bar').style.width = `${Math.round((lv.into / lv.next) * 100)}%`;
+      const j = journalOf(sv);
+      const seen = SPECIES.filter((x) => j.species[x.id]).length;
+      $('hub-dinopedia-info').textContent = `${seen} de ${SPECIES.length} especies`;
+      const next = suggestedExpeditions(j, 'historia')[0];
+      $('hub-expeditions-info').textContent = next ? `Siguiente: ${next.title}` : '¡Todas completadas!';
+      $('hub-explorer-info').textContent = sv ? `${daysSurvived(sv.world.gameTime)} días en la isla` : 'Tu diario de viaje';
     }
     const slots = $('profile-slots');
     slots.classList.toggle('hidden', this.summaries.length === 0);
@@ -129,6 +151,13 @@ export class MainMenu {
       this.openCreator(null);
     };
     $('btn-character').onclick = () => this.openCreator(this.active?.profile ?? null);
+    // Tarjetas del campamento: muestran la partida de la historia del perfil elegido (solo lectura).
+    $('hub-dinopedia').onclick = () => { if (this.active) showJournal({ journal: journalOf(this.active.save), mode: 'historia' }, 'dinopedia'); };
+    $('hub-expeditions').onclick = () => { if (this.active) showJournal({ journal: journalOf(this.active.save), mode: 'historia' }, 'expeditions'); };
+    $('hub-explorer').onclick = () => {
+      if (!this.active) return;
+      MainMenu.showStats(new PlayerSession(this.active.profile, this.store, this.active.save ? structuredClone(this.active.save) : null));
+    };
     $('btn-settings').onclick = () => this.openSettings(this.active?.profile ?? null);
   }
 

@@ -427,3 +427,65 @@ body:not(.touch) #btn-photo { bottom: calc(24px + var(--safe-b)); }
   .dino-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
   #btn-photo { bottom: calc(200px + var(--safe-b)); }
 }
+
+/* ---------- Menú principal como «campamento» (con un perfil elegido) ---------- */
+.hub-grid { display: flex; flex-direction: column; gap: 12px; }
+.hub-hero { display: flex; flex-direction: column; gap: 12px; }
+#menu-main.hub-on { max-width: 1120px; width: min(100%, 1120px); }
+#menu-main.hub-on .hub-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; align-items: stretch; }
+#menu-main.hub-on .hub-hero { position: relative; justify-content: space-between; min-height: 340px; padding: 12px; border-radius: 18px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(5,15,8,0) 35%, rgba(5,15,8,0.82) 78%), url('./hub/aventura.webp') 12% center / cover; border: 3px solid #d9b46a;
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,0.25); }
+#menu-main.hub-on .cover-art { position: absolute; top: 10px; right: 10px; width: min(42%, 220px); margin: 0 !important; box-shadow: 0 4px 14px rgba(0,0,0,0.55); }
+#start-screen { place-items: safe center; }
+#menu-main.hub-on #profile-slots .pslot { min-height: 0; flex-direction: row; justify-content: center; gap: 8px; padding: 6px 28px 6px 8px; }
+#menu-main.hub-on #profile-slots .pslot img { width: 34px; height: 44px; }
+#menu-main.hub-on #profile-slots .pslot span:nth-of-type(n+2) { display: none; }
+#menu-main.hub-on #profile-slots .pslot .new { font-size: 22px; }
+#menu-main.hub-on #welcome { margin-top: auto; }
+#menu-main.hub-on #welcome h3 { text-shadow: 0 2px 6px #000; text-align: left; }
+#menu-main.hub-on .welcome-card { background: rgba(5, 15, 8, 0.6); }
+#menu-main.hub-on #btn-continue { font-size: 26px; padding: 14px; border-radius: 16px; }
+#hub-side { display: flex; flex-direction: column; gap: 12px; }
+.hub-level { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; background: rgba(0,0,0,0.3); border: 2px solid #d9b46a; border-radius: 999px; padding: 6px 14px 6px 6px; }
+.hub-level b { background: linear-gradient(180deg, #7a4a1c, #55300f); color: #ffe9a8; border-radius: 999px; padding: 4px 12px; font-size: 18px; white-space: nowrap; }
+.hub-bar { height: 14px; border-radius: 8px; background: rgba(255,255,255,0.15); overflow: hidden; }
+.hub-bar i { display: block; height: 100%; background: linear-gradient(90deg, #39c9b3, #7df9ff); transition: width 0.4s; }
+.hub-level span { font-weight: bold; color: #ffe9a8; white-space: nowrap; font-size: 14px; }
+.hub-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; }
+.panel button.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 10px 8px; border-radius: 18px;
+  background: radial-gradient(ellipse at center, #fbf1da, #ecd9b1); border: 3px solid #c9a464; color: #3b2a14; box-shadow: 0 5px 0 #8a6a35, 0 8px 18px rgba(0,0,0,0.35); }
+.panel button.tile:hover { filter: brightness(1.05); }
+.panel button.tile:active { transform: translateY(3px); box-shadow: 0 2px 0 #8a6a35; }
+.panel button.tile:focus-visible { outline: 3px solid #7df9ff; outline-offset: 2px; }
+.tile-art { display: block; width: 100%; height: 112px; background: center / contain no-repeat; }
+.tile-art img { height: 100%; object-fit: contain; }
+.art-expediciones { background-image: url('./hub/expediciones.webp'); }
+.art-dinopedia { background-image: url('./hub/dinopedia.webp'); }
+.art-explorador { background-image: url('./hub/explorador.webp'); }
+.tile-name { font-weight: 800; font-size: 20px; }
+.tile small { font-size: 13px; opacity: 0.8; min-height: 1.2em; }
+#menu-main.hub-on #menu-buttons { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+#menu-main.hub-on #menu-buttons button { font-size: 15px; padding: 10px; }
+#menu-main.hub-on .controls-help { display: none; }
+/* Pantallas estrechas (celular en vertical): una sola columna. */
+@media (max-width: 760px) {
+  #menu-main.hub-on .hub-grid { grid-template-columns: 1fr; }
+  #menu-main.hub-on .hub-hero { min-height: 0; padding-top: 140px; }
+  #menu-main.hub-on .cover-art { position: static; width: min(70%, 240px); margin: 0 auto !important; }
+}
+/* Celular en horizontal: todo más compacto para que quepa sin bajar mucho. */
+@media (max-height: 500px) {
+  #menu-main.hub-on { padding: 10px 12px; gap: 8px; }
+  #menu-main.hub-on .hub-hero { min-height: 0; padding: 8px; gap: 6px; }
+  #menu-main.hub-on .cover-art { width: min(34%, 130px); top: 6px; right: 6px; }
+  #menu-main.hub-on #welcome h3 { display: none; }
+  #menu-main.hub-on .welcome-card { padding: 4px 8px; gap: 8px; font-size: 13px; }
+  #menu-main.hub-on .welcome-card img { width: 46px; height: 58px; }
+  #menu-main.hub-on #btn-continue { font-size: 20px; padding: 10px; }
+  .tile-art { height: 62px; }
+  .tile-name { font-size: 16px; }
+  .tile small { font-size: 11px; }
+  .hub-tiles { gap: 8px; }
+  .panel button.tile { padding: 6px; }
+}

@@ -1,0 +1,8 @@
+Ilustraciones del menú principal (campamento)
+=============================================
+aventura.webp, expediciones.webp, dinopedia.webp, explorador.webp
+
+Recortes y versiones reducidas del arte de concepto del «Kit de reconstrucción»
+que Ivan (dueño del juego) preparó con ChatGPT el 23 de diciembre de 2026
+(assets/concept/01_key_art.png y 05_ui_hub.png). Uso dentro de este juego.
+Los originales están en la carpeta del proyecto: reconstruccion/arte-concepto/.

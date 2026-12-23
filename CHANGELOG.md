@@ -11,3 +11,8 @@
 
 ### Cambiado
 - Descubrir un dinosaurio o una región pasa por el diario (misma experiencia que antes, ahora sin poder duplicarse).
+
+## Menú principal «campamento»
+- Con un perfil elegido, el menú muestra la ilustración de la aventura con el botón grande «Continuar aventura», la barra de nivel y cuatro tarjetas: Expediciones, Dinopedia, Explorador y Mi personaje.
+- La Dinopedia y las expediciones se pueden ver desde el menú, sin entrar a jugar.
+- Ilustraciones del kit de reconstrucción (ver `src/ui/hub/CREDITOS.txt`).
