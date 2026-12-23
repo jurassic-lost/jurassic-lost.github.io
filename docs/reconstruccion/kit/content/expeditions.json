@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "q01",
+      "title": "Un lugar seguro",
+      "minLevel": 1,
+      "objective": {
+        "type": "building.placed",
+        "targetId": "refugio",
+        "count": 1
+      },
+      "rewardXp": 100,
+      "estimatedMinutes": 5,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q02",
+      "title": "Naturalista principiante",
+      "minLevel": 1,
+      "objective": {
+        "type": "species.documented",
+        "targetId": "triceratops",
+        "count": 1
+      },
+      "rewardXp": 80,
+      "estimatedMinutes": 4,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q03",
+      "title": "Madera para el camino",
+      "minLevel": 1,
+      "objective": {
+        "type": "resource.collected",
+        "targetId": "madera",
+        "count": 10
+      },
+      "rewardXp": 60,
+      "estimatedMinutes": 3,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q04",
+      "title": "Amigos para la aventura",
+      "minLevel": 1,
+      "objective": {
+        "type": "companion.helped",
+        "targetId": "kiro_rescue",
+        "count": 1
+      },
+      "rewardXp": 120,
+      "estimatedMinutes": 8,
+      "expires": false,
+      "modes": [
+        "story"
+      ]
+    },
+    {
+      "id": "q05",
+      "title": "Señales en la selva",
+      "minLevel": 1,
+      "objective": {
+        "type": "poi.discovered",
+        "targetId": "helechos",
+        "count": 1
+      },
+      "rewardXp": 80,
+      "estimatedMinutes": 5,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q06",
+      "title": "Visita al río",
+      "minLevel": 1,
+      "objective": {
+        "type": "poi.discovered",
+        "targetId": "rio",
+        "count": 1
+      },
+      "rewardXp": 60,
+      "estimatedMinutes": 3,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q07",
+      "title": "Manos a la obra",
+      "minLevel": 2,
+      "objective": {
+        "type": "building.placed",
+        "targetId": "mesa",
+        "count": 1
+      },
+      "rewardXp": 100,
+      "estimatedMinutes": 5,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q08",
+      "title": "Un hogar organizado",
+      "minLevel": 3,
+      "objective": {
+        "type": "building.placed",
+        "targetId": "almacen",
+        "count": 1
+      },
+      "rewardXp": 100,
+      "estimatedMinutes": 5,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q09",
+      "title": "Los gigantes",
+      "minLevel": 5,
+      "objective": {
+        "type": "species.documented",
+        "targetId": "apatosaurus",
+        "count": 1
+      },
+      "rewardXp": 110,
+      "estimatedMinutes": 6,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "Placas prehistóricas",
+      "minLevel": 5,
+      "objective": {
+        "type": "species.documented",
+        "targetId": "stegosaurus",
+        "count": 1
+      },
+      "rewardXp": 110,
+      "estimatedMinutes": 6,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q11",
+      "title": "El paisaje dorado",
+      "minLevel": 5,
+      "objective": {
+        "type": "poi.discovered",
+        "targetId": "mirador_natural",
+        "count": 1
+      },
+      "rewardXp": 120,
+      "estimatedMinutes": 7,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q12",
+      "title": "Un jardín propio",
+      "minLevel": 7,
+      "objective": {
+        "type": "building.placed",
+        "targetId": "huerto",
+        "count": 1
+      },
+      "rewardXp": 120,
+      "estimatedMinutes": 5,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q13",
+      "title": "Observa desde arriba",
+      "minLevel": 8,
+      "objective": {
+        "type": "building.placed",
+        "targetId": "mirador",
+        "count": 1
+      },
+      "rewardXp": 140,
+      "estimatedMinutes": 8,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q14",
+      "title": "Rastro entre helechos",
+      "minLevel": 8,
+      "objective": {
+        "type": "poi.discovered",
+        "targetId": "rastros",
+        "count": 1
+      },
+      "rewardXp": 120,
+      "estimatedMinutes": 6,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q15",
+      "title": "Hogar para una cría",
+      "minLevel": 10,
+      "objective": {
+        "type": "rescue.completed",
+        "targetId": "cria_triceratops",
+        "count": 1
+      },
+      "rewardXp": 160,
+      "estimatedMinutes": 8,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q16",
+      "title": "Un lugar tranquilo",
+      "minLevel": 10,
+      "objective": {
+        "type": "building.placed",
+        "targetId": "santuario",
+        "count": 1
+      },
+      "rewardXp": 180,
+      "estimatedMinutes": 8,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q17",
+      "title": "Brillo bajo tierra",
+      "minLevel": 14,
+      "objective": {
+        "type": "resource.collected",
+        "targetId": "cristal",
+        "count": 3
+      },
+      "rewardXp": 150,
+      "estimatedMinutes": 8,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q18",
+      "title": "Explorador de cueva",
+      "minLevel": 14,
+      "objective": {
+        "type": "poi.discovered",
+        "targetId": "camara_cristal",
+        "count": 1
+      },
+      "rewardXp": 170,
+      "estimatedMinutes": 8,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q19",
+      "title": "Colección de cantera",
+      "minLevel": 18,
+      "objective": {
+        "type": "building.placed",
+        "targetId": "museo",
+        "count": 1
+      },
+      "rewardXp": 180,
+      "estimatedMinutes": 8,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q20",
+      "title": "Vistazo al volcán",
+      "minLevel": 18,
+      "objective": {
+        "type": "poi.discovered",
+        "targetId": "observatorio",
+        "count": 1
+      },
+      "rewardXp": 170,
+      "estimatedMinutes": 8,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q21",
+      "title": "Reptil volante",
+      "minLevel": 20,
+      "objective": {
+        "type": "species.documented",
+        "targetId": "pteranodon",
+        "count": 1
+      },
+      "rewardXp": 160,
+      "estimatedMinutes": 6,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q22",
+      "title": "Paseo costero",
+      "minLevel": 20,
+      "objective": {
+        "type": "poi.discovered",
+        "targetId": "arco_marino",
+        "count": 1
+      },
+      "rewardXp": 160,
+      "estimatedMinutes": 8,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q23",
+      "title": "Piezas del tiempo",
+      "minLevel": 25,
+      "objective": {
+        "type": "resource.collected",
+        "targetId": "fragmento",
+        "count": 3
+      },
+      "rewardXp": 200,
+      "estimatedMinutes": 10,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    },
+    {
+      "id": "q24",
+      "title": "Estación de investigación",
+      "minLevel": 25,
+      "objective": {
+        "type": "building.placed",
+        "targetId": "estacion_cronos",
+        "count": 1
+      },
+      "rewardXp": 200,
+      "estimatedMinutes": 10,
+      "expires": false,
+      "modes": [
+        "story",
+        "open"
+      ]
+    }
+  ]
+}

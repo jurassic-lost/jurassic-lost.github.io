@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "refugio",
+      "name": "Refugio",
+      "minLevel": 1,
+      "cost": {
+        "madera": 10,
+        "hojas": 6,
+        "fibra": 4
+      },
+      "function": "Descanso y punto seguro"
+    },
+    {
+      "id": "mesa",
+      "name": "Mesa de trabajo",
+      "minLevel": 2,
+      "cost": {
+        "madera": 8,
+        "piedra": 4
+      },
+      "function": "Recetas"
+    },
+    {
+      "id": "almacen",
+      "name": "Almacén",
+      "minLevel": 3,
+      "cost": {
+        "madera": 10,
+        "fibra": 2
+      },
+      "function": "Guardar materiales"
+    },
+    {
+      "id": "huerto",
+      "name": "Huerto",
+      "minLevel": 7,
+      "cost": {
+        "madera": 6,
+        "piedra": 3,
+        "bayas": 2
+      },
+      "function": "Alimento durante simulación"
+    },
+    {
+      "id": "mirador",
+      "name": "Mirador",
+      "minLevel": 8,
+      "cost": {
+        "madera": 16,
+        "fibra": 6
+      },
+      "function": "Observar fauna"
+    },
+    {
+      "id": "santuario",
+      "name": "Santuario",
+      "minLevel": 10,
+      "cost": {
+        "madera": 15,
+        "hojas": 8,
+        "fibra": 6
+      },
+      "function": "Refugio de criaturas"
+    },
+    {
+      "id": "museo",
+      "name": "Museo",
+      "minLevel": 18,
+      "cost": {
+        "madera": 20,
+        "piedra": 12,
+        "fibra": 6
+      },
+      "function": "Exponer fósiles y fotos"
+    },
+    {
+      "id": "estacion_cronos",
+      "name": "Estación CRONOS",
+      "minLevel": 25,
+      "cost": {
+        "madera": 12,
+        "piedra": 12,
+        "cristal": 6
+      },
+      "function": "Avance narrativo"
+    }
+  ]
+}

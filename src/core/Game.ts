@@ -40,6 +40,7 @@ import { Objectives } from './Objectives';
 import { PRESETS, Quality, SettingsData, isTouchDevice, saveSettings } from './Settings';
 import { PlayerSession, SaveReason } from '../profile/session';
 import { XP } from '../profile/experience';
+import { PhotoCamera } from '../progress/PhotoCamera';
 import type { ProfileSettings } from '../profile/types';
 
 /** Une todos los sistemas y ejecuta el bucle principal. */
@@ -96,6 +97,8 @@ export class Game {
   private pvpForget = 0;
   private pvpSafe = 0;
   readonly audio = new AudioManager();
+  /** Cámara de fotos de la Dinopedia. */
+  readonly photo = new PhotoCamera();
   /** Voz que lee los textos importantes (se puede apagar en Opciones). */
   readonly narrator = new Narrator();
   readonly hud: HUD;
@@ -332,6 +335,7 @@ export class Game {
       this.hud.toast(`✔ ${o.text(o.target)}`);
       this.audio.pickup();
       this.session?.addXp(15, 'objective');
+      if (o.id === 'kiro_home') this.session?.journalEvent(this, { type: 'companion.helped', targetId: 'kiro_home' });
       void this.save('mission');
     };
     this.objectives.onMissionComplete = (m, next) => {
@@ -588,6 +592,7 @@ export class Game {
     for (const p of this.pterosaurs) p.update(dt);
     this.updateTrapped(dt, pp);
     this.updateInteraction();
+    this.photo.update(this, dt);
     this.survival.update(dt, { running: this.player.running, moving: this.player.speed > 0.5, inWater: this.player.inWater });
     if (this.survival.dead) this.respawnAtSafePoint(true);
     if (pp.distanceTo(this.startPos) > 15) this.objectives.set('explore', 15);
@@ -951,6 +956,7 @@ export class Game {
     this.hud.toast('🛖 ¡Refugio terminado! Entra y pulsa ' + (this.isTouch ? '✋' : 'E') + ' para descansar. Aquí los dinosaurios no te ven.', true);
     this.objectives.set('build_shelter', 1);
     this.session?.addXp(XP.shelter, 'shelter');
+    this.session?.journalEvent(this, { type: 'building.placed', targetId: 'shelter' });
     void this.save('shelter');
   }
 
@@ -1030,6 +1036,7 @@ export class Game {
       } else {
         this.inventory.add(p.type);
         this.session?.resource(this, p.type, ITEMS[p.type].name);
+        this.session?.journalEvent(this, { type: 'resource.collected', targetId: p.type });
         this.hud.updateMaterials(this.inventory, p.type);
         this.hud.toast(`+1 ${def.name} ${def.icon}`);
         this.objectives.setItem(p.type, this.inventory.get(p.type));

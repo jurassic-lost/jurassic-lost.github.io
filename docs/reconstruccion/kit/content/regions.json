@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "selva",
+      "name": "Selva primordial",
+      "minLevel": 1,
+      "poiIds": [
+        "claro",
+        "rio",
+        "helechos"
+      ],
+      "resources": [
+        "madera",
+        "hojas",
+        "fibra",
+        "bayas"
+      ],
+      "species": [
+        "triceratops",
+        "apatosaurus"
+      ]
+    },
+    {
+      "id": "valle",
+      "name": "Valle de los gigantes",
+      "minLevel": 5,
+      "poiIds": [
+        "mirador_natural",
+        "sendero_gigantes",
+        "pradera"
+      ],
+      "resources": [
+        "piedra",
+        "fibra"
+      ],
+      "species": [
+        "stegosaurus",
+        "apatosaurus",
+        "iguanodon"
+      ]
+    },
+    {
+      "id": "pantano",
+      "name": "Pantano misterioso",
+      "minLevel": 8,
+      "poiIds": [
+        "pasarela",
+        "laguna",
+        "rastros"
+      ],
+      "resources": [
+        "arcilla",
+        "hojas"
+      ],
+      "species": [
+        "ceratosaurus",
+        "iguanodon"
+      ]
+    },
+    {
+      "id": "cuevas",
+      "name": "Cuevas de cristal",
+      "minLevel": 14,
+      "poiIds": [
+        "entrada_cueva",
+        "camara_cristal",
+        "galeria_fosil"
+      ],
+      "resources": [
+        "cristal",
+        "piedra"
+      ],
+      "species": [
+        "compsognathus"
+      ]
+    },
+    {
+      "id": "volcan",
+      "name": "Montaña volcánica",
+      "minLevel": 18,
+      "poiIds": [
+        "puente_roca",
+        "meseta",
+        "observatorio"
+      ],
+      "resources": [
+        "obsidiana",
+        "piedra"
+      ],
+      "species": [
+        "allosaurus",
+        "tyrannosaurus"
+      ]
+    },
+    {
+      "id": "costa",
+      "name": "Costa perdida",
+      "minLevel": 20,
+      "poiIds": [
+        "playa",
+        "arco_marino",
+        "nido"
+      ],
+      "resources": [
+        "concha",
+        "fibra"
+      ],
+      "species": [
+        "pteranodon",
+        "plesiosaurus"
+      ]
+    },
+    {
+      "id": "cronos",
+      "name": "Zona CRONOS",
+      "minLevel": 25,
+      "poiIds": [
+        "torre",
+        "laboratorio",
+        "portal"
+      ],
+      "resources": [
+        "cristal",
+        "fragmento"
+      ],
+      "species": []
+    }
+  ]
+}

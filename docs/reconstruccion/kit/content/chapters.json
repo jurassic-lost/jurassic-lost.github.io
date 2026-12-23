@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "island_01",
+      "title": "Atrapado en el tiempo",
+      "goal": "Construir el primer refugio",
+      "rewardXp": 250
+    },
+    {
+      "id": "island_02",
+      "title": "Una voz entre los helechos",
+      "goal": "Rescatar a Kiro (usar capítulo real)",
+      "rewardXp": 250
+    },
+    {
+      "id": "island_03",
+      "title": "Los fragmentos del tiempo",
+      "goal": "Investigar collar y fragmentos",
+      "rewardXp": 250
+    },
+    {
+      "id": "island_04",
+      "title": "Valle de los gigantes",
+      "goal": "Observar fauna desde lugar seguro",
+      "rewardXp": 250
+    },
+    {
+      "id": "island_05",
+      "title": "Laboratorio abandonado",
+      "goal": "Resolver un patrón",
+      "rewardXp": 250
+    },
+    {
+      "id": "island_06",
+      "title": "Huevos perdidos",
+      "goal": "Ayudar crías",
+      "rewardXp": 250
+    },
+    {
+      "id": "island_07",
+      "title": "La costa oculta",
+      "goal": "Encontrar ruta costera",
+      "rewardXp": 250
+    },
+    {
+      "id": "island_08",
+      "title": "El volcán despierta",
+      "goal": "Recorrer un sendero seguro",
+      "rewardXp": 250
+    },
+    {
+      "id": "island_09",
+      "title": "Proyecto CRONOS",
+      "goal": "Reconstruir dispositivo",
+      "rewardXp": 250
+    },
+    {
+      "id": "island_10",
+      "title": "El portal del tiempo",
+      "goal": "Resolver y elegir regresar o seguir",
+      "rewardXp": 250
+    }
+  ]
+}

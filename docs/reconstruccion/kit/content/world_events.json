@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "migration",
+      "title": "Manada en camino",
+      "trigger": "worldDay modulo 3",
+      "action": "observa desde mirador",
+      "expiresReward": false
+    },
+    {
+      "id": "rain",
+      "title": "Lluvia ligera",
+      "trigger": "weatherSeed en ciclo simulado",
+      "action": "rastros visibles",
+      "expiresReward": false
+    },
+    {
+      "id": "fireflies",
+      "title": "Luciérnagas",
+      "trigger": "noche simulada",
+      "action": "fotografía virtual",
+      "expiresReward": false
+    },
+    {
+      "id": "anomaly",
+      "title": "Señal CRONOS",
+      "trigger": "storyFlag",
+      "action": "investiga POI",
+      "expiresReward": false
+    }
+  ]
+}
