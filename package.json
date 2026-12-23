@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "build:single": "npm run build && node scripts/build-single.mjs",
     "test:names": "esbuild tests/nameFilter.test.ts --bundle --platform=node --outfile=node_modules/.cache/nameFilter.test.cjs --log-level=warning && node node_modules/.cache/nameFilter.test.cjs",
-    "test:e2e": "node tests/e2e-profiles.cjs"
+    "test:e2e": "node tests/e2e-profiles.cjs",
+    "test:journal": "esbuild tests/journal.test.ts --bundle --platform=node --outfile=node_modules/.cache/journal.test.cjs --log-level=warning && node node_modules/.cache/journal.test.cjs",
+    "test": "npm run test:names && npm run test:journal"
   },
   "dependencies": {
     "peerjs": "1.5.5",

@@ -385,3 +385,45 @@ body.touch #hotbar > * { width: 44px; height: 44px; min-height: 0; padding: 0; f
 /* ---------- Proyecto Génesis (ciudad) ---------- */
 .genesis-off { display: none !important; }
 #touch.genesis-cine { opacity: 0.25; pointer-events: none; }
+
+/* ---------- Diario: Dinopedia, expediciones y cámara de fotos ---------- */
+#btn-photo { position: absolute; pointer-events: auto; right: calc(24px + var(--safe-r)); bottom: calc(250px + var(--safe-b)); font-size: 28px;
+  border-color: #7df9ff; box-shadow: 0 0 14px rgba(125, 249, 255, 0.55); }
+body:not(.touch) #btn-photo { bottom: calc(24px + var(--safe-b)); }
+#photo-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+#photo-flash.on { animation: photo-flash 0.45s ease-out; }
+@keyframes photo-flash { 0% { opacity: 0.85; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #photo-flash.on { animation-duration: 0.15s; } }
+#journal-screen { z-index: 12; background: rgba(4, 10, 6, 0.85); }
+#journal-screen .journal-panel { background: #102016; }
+.journal-panel { max-width: 820px; width: min(94vw, 820px); max-height: 92vh; overflow-y: auto; text-align: left; }
+.journal-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 4px; }
+.journal-tabs button { flex: 1; max-width: 220px; }
+.journal-tabs button.active { background: var(--accent); color: #1b2a12; border-color: var(--accent); }
+.journal-panel h2 { text-align: center; }
+.journal-panel h3 { margin: 12px 0 6px; color: var(--accent); font-size: 16px; }
+.dino-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.dino-card { border: 2px solid var(--ui-border); border-radius: 14px; padding: 10px 12px; background: rgba(0, 0, 0, 0.25); }
+.dino-card .dc-icon { font-size: 34px; line-height: 1; }
+.dino-card b { display: block; font-size: 17px; margin-top: 4px; }
+.dino-card small { display: block; opacity: 0.85; }
+.dino-card.unknown { opacity: 0.55; text-align: center; }
+.dino-card.done { border-color: #7dff8a; }
+.dino-card.seen .dc-state { color: #ffcf4a; }
+.dino-card.done .dc-state { color: #7dff8a; }
+.dino-card dl { margin: 6px 0 0; font-size: 13px; }
+.dino-card dt { font-weight: bold; opacity: 0.8; margin-top: 4px; }
+.dino-card dd { margin: 0; }
+.exp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.exp { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 10px; border: 2px solid var(--ui-border); border-radius: 12px; padding: 8px 10px; background: rgba(0, 0, 0, 0.25); }
+.exp.sugg { border-color: var(--accent); }
+.exp.done { opacity: 0.6; }
+.exp-icon { font-size: 26px; text-align: center; }
+.exp small { display: block; opacity: 0.85; }
+.exp-bar { height: 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.15); margin-top: 5px; overflow: hidden; }
+.exp-bar i { display: block; height: 100%; background: linear-gradient(90deg, #7dff8a, #ffcf4a); transition: width 0.3s; }
+.exp-xp { font-weight: bold; color: #ffe9a8; white-space: nowrap; }
+@media (max-width: 700px), (max-height: 500px) {
+  .dino-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  #btn-photo { bottom: calc(200px + var(--safe-b)); }
+}

@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "triceratops",
+      "name": "Triceratops",
+      "diet": "herbívoro",
+      "period": "Cretácico tardío",
+      "classification": "dinosaurio",
+      "gameRegion": "selva",
+      "fact": "Tres cuernos y una gola ósea caracterizan su cabeza.",
+      "assetPolicy": "map-to-existing-or-procedural",
+      "reviewRequired": true
+    },
+    {
+      "id": "apatosaurus",
+      "name": "Apatosaurio",
+      "diet": "herbívoro",
+      "period": "Jurásico tardío",
+      "classification": "dinosaurio",
+      "gameRegion": "selva",
+      "fact": "Su cuello largo le permitía alcanzar vegetación.",
+      "assetPolicy": "map-to-existing-or-procedural",
+      "reviewRequired": true
+    },
+    {
+      "id": "stegosaurus",
+      "name": "Estegosaurio",
+      "diet": "herbívoro",
+      "period": "Jurásico tardío",
+      "classification": "dinosaurio",
+      "gameRegion": "valle",
+      "fact": "Tenía placas óseas sobre el lomo.",
+      "assetPolicy": "map-to-existing-or-procedural",
+      "reviewRequired": true
+    },
+    {
+      "id": "iguanodon",
+      "name": "Iguanodonte",
+      "diet": "herbívoro",
+      "period": "Cretácico temprano",
+      "classification": "dinosaurio",
+      "gameRegion": "valle",
+      "fact": "Tenía un pulgar con forma de espina.",
+      "assetPolicy": "map-to-existing-or-procedural",
+      "reviewRequired": true
+    },
+    {
+      "id": "ceratosaurus",
+      "name": "Ceratosaurio",
+      "diet": "carnívoro",
+      "period": "Jurásico tardío",
+      "classification": "dinosaurio",
+      "gameRegion": "pantano",
+      "fact": "Poseía un cuerno sobre el hocico.",
+      "assetPolicy": "map-to-existing-or-procedural",
+      "reviewRequired": true
+    },
+    {
+      "id": "allosaurus",
+      "name": "Alosaurio",
+      "diet": "carnívoro",
+      "period": "Jurásico tardío",
+      "classification": "dinosaurio",
+      "gameRegion": "volcan",
+      "fact": "Fue un gran terópodo depredador.",
+      "assetPolicy": "map-to-existing-or-procedural",
+      "reviewRequired": true
+    },
+    {
+      "id": "tyrannosaurus",
+      "name": "Tiranosaurio",
+      "diet": "carnívoro",
+      "period": "Cretácico tardío",
+      "classification": "dinosaurio",
+      "gameRegion": "volcan",
+      "fact": "Vivió mucho después de varios dinosaurios jurásicos.",
+      "assetPolicy": "map-to-existing-or-procedural",
+      "reviewRequired": true
+    },
+    {
+      "id": "compsognathus",
+      "name": "Compsognato",
+      "diet": "carnívoro",
+      "period": "Jurásico tardío",
+      "classification": "dinosaurio",
+      "gameRegion": "cuevas",
+      "fact": "Era pequeño comparado con muchos terópodos.",
+      "assetPolicy": "map-to-existing-or-procedural",
+      "reviewRequired": true
+    },
+    {
+      "id": "pteranodon",
+      "name": "Pteranodon",
+      "diet": "piscívoro",
+      "period": "Cretácico tardío",
+      "classification": "pterosaurio",
+      "gameRegion": "costa",
+      "fact": "Era un reptil volador, no un dinosaurio.",
+      "assetPolicy": "map-to-existing-or-procedural",
+      "reviewRequired": true
+    },
+    {
+      "id": "plesiosaurus",
+      "name": "Plesiosaurio",
+      "diet": "carnívoro",
+      "period": "Jurásico temprano",
+      "classification": "reptil marino",
+      "gameRegion": "costa",
+      "fact": "Vivía en el agua y nadaba con cuatro aletas.",
+      "assetPolicy": "map-to-existing-or-procedural",
+      "reviewRequired": true
+    },
+    {
+      "id": "megalosaurus",
+      "name": "Megalosaurio",
+      "diet": "carnívoro",
+      "period": "Jurásico medio",
+      "classification": "dinosaurio",
+      "gameRegion": "valle",
+      "fact": "Fue de los primeros dinosaurios nombrados científicamente.",
+      "assetPolicy": "map-to-existing-or-procedural",
+      "reviewRequired": true
+    },
+    {
+      "id": "torvosaurus",
+      "name": "Torvosaurio",
+      "diet": "carnívoro",
+      "period": "Jurásico tardío",
+      "classification": "dinosaurio",
+      "gameRegion": "valle",
+      "fact": "Era un gran dinosaurio depredador.",
+      "assetPolicy": "map-to-existing-or-procedural",
+      "reviewRequired": true
+    }
+  ]
+}

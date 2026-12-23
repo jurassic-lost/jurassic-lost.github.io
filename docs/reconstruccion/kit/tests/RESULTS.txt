@@ -1,0 +1,19 @@
+✔ levels threshold and cap (0.866259ms)
+✔ vertical slice discovery and expedition once (1.368636ms)
+✔ requires observation, no award if wrong world (0.133423ms)
+✔ creative does not grant survival XP (0.481161ms)
+✔ collection clamps and idempotent (0.182887ms)
+✔ friendship only unique and never decreases offline (0.225158ms)
+✔ invalid identifiers and quantities ignored (0.131475ms)
+✔ suggestions stable, no wall clock or expiry (0.224574ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220.989229
+
+Validación estática adicional: sintaxis JS del prototipo (node --check), 9 archivos JSON, IDs únicos, referencias species/regions y cabeceras de 5 PNG: correcta.
+No se pudo renderizar el prototipo con Chromium local (binario no instalado). La maqueta no fue probada visualmente en navegador. El código del juego original no se ejecutó.

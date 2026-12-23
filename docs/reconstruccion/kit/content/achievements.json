@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "primer_hogar",
+      "title": "Mi primer hogar",
+      "objective": {
+        "type": "building.placed",
+        "targetId": "refugio",
+        "count": 1
+      },
+      "reward": "cosmetic_bandana"
+    },
+    {
+      "id": "foto_dino",
+      "title": "Primera foto",
+      "objective": {
+        "type": "species.documented",
+        "targetId": "triceratops",
+        "count": 1
+      },
+      "reward": "cosmetic_hat"
+    },
+    {
+      "id": "amigo_kiro",
+      "title": "Amigo de Kiro",
+      "objective": {
+        "type": "companion.helped",
+        "targetId": "kiro_rescue",
+        "count": 1
+      },
+      "reward": "cosmetic_patch"
+    },
+    {
+      "id": "legend",
+      "title": "Explorador legendario",
+      "requiredLevel": 30,
+      "reward": "cosmetic_legend"
+    }
+  ]
+}

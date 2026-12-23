@@ -5,6 +5,8 @@ import { regionAt, regionName } from '../world/regions';
 import { daysSurvived } from '../world/DayNight';
 import { XP, levelFor } from './experience';
 import { genesisId, openWorldId, type PersistenceService } from './persistence';
+import { adoptLegacyDiscoveries, applyEvent, hydrateJournal, type JournalEvent, type JournalState, type Outcome } from '../progress/journal';
+import { EXPEDITIONS, speciesByGameName, speciesById } from '../progress/catalog';
 
 export type GameMode = 'historia' | 'abierto' | 'genesis';
 import { GameSave, Profile, SCHEMA_VERSION, newCompanion } from './types';
@@ -29,6 +31,8 @@ export class PlayerSession {
   private pending = false;
   onSaved?: (ok: boolean) => void;
   onXp?: (amount: number, why: string) => void;
+  /** Cambió el diario (Dinopedia o expediciones). */
+  onJournal?: (o: Outcome) => void;
 
   /**
    * @param mode 'historia' (la aventura con trama) o 'abierto' (mundo abierto con salas de amigos,
@@ -38,6 +42,33 @@ export class PlayerSession {
     this.save = existing ?? PlayerSession.blank(mode === 'abierto' ? openWorldId(profile.id) : mode === 'genesis' ? genesisId(profile.id) : profile.id);
     if (mode === 'genesis') { this.save.campaignId = 'genesis_city'; this.save.worldId = 'ciudad_sector_piloto'; }
     this.revision = this.save.revision;
+    // Diario: se repara si está dañado y adopta lo ya descubierto en partidas antiguas (sin dar experiencia otra vez).
+    const legacy = this.save.stats.dinosDiscovered.map((n) => speciesByGameName(n)?.id).filter((x): x is string => !!x);
+    this.save.journal = adoptLegacyDiscoveries(hydrateJournal(this.save.journal), legacy, this.save.progress.unlockedRegions);
+  }
+
+  get journal(): JournalState { return this.save.journal!; }
+
+  /**
+   * Algo que ya pasó en el juego (recoger, construir, ver, fotografiar…).
+   * Actualiza la Dinopedia y las expediciones y da la experiencia una sola vez.
+   */
+  journalEvent(game: Game, ev: JournalEvent): Outcome {
+    const r = applyEvent(this.journal, ev, this.mode);
+    if (r.state === this.journal) return r;
+    this.save.journal = r.state;
+    for (const n of r.notes) {
+      if (n.kind === 'observed') game.hud.toast(`🦕 Nueva especie en la Dinopedia: ${speciesById(n.id)?.name ?? n.id} · +${n.xp} XP`);
+      else if (n.kind === 'documented') game.hud.toast(`📸 Ficha completa: ${speciesById(n.id)?.name ?? n.id} · +${n.xp} XP`, true);
+      else if (n.kind === 'poi') game.hud.toast(`🗺 Nueva región: ${regionName(n.id)} · +${n.xp} XP`);
+      else {
+        const q = EXPEDITIONS.find((x) => x.id === n.id);
+        game.hud.toast(`🎒 ¡Expedición completada: ${q?.title ?? n.id}! +${n.xp} XP`, true);
+      }
+    }
+    if (r.xp > 0) this.addXp(r.xp, ev.type);
+    this.onJournal?.(r);
+    return r;
   }
 
   static blank(profileId: string): GameSave {
@@ -161,18 +192,16 @@ export class PlayerSession {
     const r = regionAt(p.x, p.z);
     if (!s.progress.unlockedRegions.includes(r.id)) {
       s.progress.unlockedRegions.push(r.id);
-      if (s.progress.unlockedRegions.length > 1) {
-        game.hud.toast(`🗺 Nueva región: ${r.name}`);
-        this.addXp(XP.region, 'region');
-      }
+      if (s.progress.unlockedRegions.length > 1) this.journalEvent(game, { type: 'poi.discovered', targetId: r.id });
     }
     for (const d of game.dinos) {
       const name = d.cfg.name;
       if (s.stats.dinosDiscovered.includes(name)) continue;
       if (d.position.distanceTo(p) < 28) {
         s.stats.dinosDiscovered.push(name);
-        game.hud.toast(`🦕 Nuevo dinosaurio descubierto: ${name}`);
-        this.addXp(XP.dinosaur, 'dino');
+        const sp = speciesByGameName(name);
+        if (sp) this.journalEvent(game, { type: 'species.observed', targetId: sp.id });
+        else { game.hud.toast(`🦕 Nuevo dinosaurio descubierto: ${name}`); this.addXp(XP.dinosaur, 'dino'); }
       }
     }
   }

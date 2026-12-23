@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "brujula",
+      "name": "Brújula",
+      "minLevel": 4,
+      "cost": {
+        "piedra": 3,
+        "fibra": 2
+      }
+    },
+    {
+      "id": "binoculares",
+      "name": "Binoculares",
+      "minLevel": 5,
+      "cost": {
+        "madera": 4,
+        "piedra": 2
+      }
+    },
+    {
+      "id": "camara",
+      "name": "Cámara virtual",
+      "minLevel": 6,
+      "cost": {
+        "madera": 3,
+        "piedra": 3
+      }
+    },
+    {
+      "id": "linterna",
+      "name": "Linterna",
+      "minLevel": 9,
+      "cost": {
+        "madera": 2,
+        "piedra": 3
+      }
+    },
+    {
+      "id": "cantimplora",
+      "name": "Cantimplora",
+      "minLevel": 3,
+      "cost": {
+        "fibra": 4,
+        "hojas": 3
+      }
+    },
+    {
+      "id": "detector",
+      "name": "Detector de fósiles",
+      "minLevel": 12,
+      "cost": {
+        "piedra": 5,
+        "cristal": 2
+      }
+    },
+    {
+      "id": "cuerda",
+      "name": "Cuerda",
+      "minLevel": 16,
+      "cost": {
+        "fibra": 8
+      }
+    },
+    {
+      "id": "planeador",
+      "name": "Planeador",
+      "minLevel": 22,
+      "cost": {
+        "madera": 10,
+        "hojas": 12,
+        "fibra": 8
+      }
+    }
+  ]
+}

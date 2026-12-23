@@ -8,6 +8,7 @@ import { preloadRiggedCharacters } from './player/RiggedModel';
 import { createPersistence } from './profile/persistence';
 import { PlayerSession } from './profile/session';
 import { MainMenu } from './ui/MainMenu';
+import { showJournal } from './ui/JournalScreen';
 import { setupFriendsMenu } from './ui/FriendsMenu';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -64,6 +65,8 @@ async function boot() {
   $('btn-resume').onclick = resume;
   $('btn-pause').onclick = () => game.setPaused(true);
   $('btn-pause').addEventListener('pointerdown', (e) => e.stopPropagation());
+  $('btn-dinopedia').onclick = () => { if (game.session) showJournal(game.session, 'dinopedia'); };
+  $('btn-expeditions').onclick = () => { if (game.session) showJournal(game.session, 'expeditions'); };
   $('btn-stats').onclick = () => { if (game.session) { game.session.capture(game); MainMenu.showStats(game.session); } };
   setupFriendsMenu(game.mp, game.hud);
   $('btn-pause-settings').onclick = () => menu.openSettings(game.session?.profile ?? null);
@@ -80,7 +83,7 @@ async function boot() {
     setTimeout(() => { armed = false; reset.textContent = 'Reiniciar la partida de este perfil'; }, 3000);
   };
   window.addEventListener('keydown', (e) => {
-    const overlay = !$('settings-screen').classList.contains('hidden') || !$('stats-screen').classList.contains('hidden') || !$('mp-screen').classList.contains('hidden');
+    const overlay = !$('settings-screen').classList.contains('hidden') || !$('stats-screen').classList.contains('hidden') || !$('mp-screen').classList.contains('hidden') || !$('journal-screen').classList.contains('hidden');
     if ((e.code === 'Escape' || e.code === 'KeyP') && game.paused && !overlay && !document.pointerLockElement) resume();
   });
 }

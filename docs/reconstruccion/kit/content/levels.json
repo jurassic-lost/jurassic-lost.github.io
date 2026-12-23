@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "level": 1,
+      "minXp": 0,
+      "unlock": "refugio",
+      "title": "Aprendiz"
+    },
+    {
+      "level": 2,
+      "minXp": 80,
+      "unlock": "mesa",
+      "title": "Aprendiz"
+    },
+    {
+      "level": 3,
+      "minXp": 170,
+      "unlock": "almacen",
+      "title": "Aprendiz"
+    },
+    {
+      "level": 4,
+      "minXp": 270,
+      "unlock": "brujula",
+      "title": "Aprendiz"
+    },
+    {
+      "level": 5,
+      "minXp": 380,
+      "unlock": "binoculares",
+      "title": "Explorador"
+    },
+    {
+      "level": 6,
+      "minXp": 500,
+      "unlock": "camara",
+      "title": "Explorador"
+    },
+    {
+      "level": 7,
+      "minXp": 630,
+      "unlock": "huerto",
+      "title": "Explorador"
+    },
+    {
+      "level": 8,
+      "minXp": 770,
+      "unlock": "mirador",
+      "title": "Explorador"
+    },
+    {
+      "level": 9,
+      "minXp": 920,
+      "unlock": "linterna",
+      "title": "Explorador"
+    },
+    {
+      "level": 10,
+      "minXp": 1080,
+      "unlock": "santuario",
+      "title": "Naturalista"
+    },
+    {
+      "level": 11,
+      "minXp": 1250,
+      "unlock": null,
+      "title": "Naturalista"
+    },
+    {
+      "level": 12,
+      "minXp": 1430,
+      "unlock": "detector",
+      "title": "Naturalista"
+    },
+    {
+      "level": 13,
+      "minXp": 1620,
+      "unlock": null,
+      "title": "Naturalista"
+    },
+    {
+      "level": 14,
+      "minXp": 1820,
+      "unlock": "cuevas",
+      "title": "Naturalista"
+    },
+    {
+      "level": 15,
+      "minXp": 2030,
+      "unlock": null,
+      "title": "Naturalista"
+    },
+    {
+      "level": 16,
+      "minXp": 2250,
+      "unlock": "cuerda",
+      "title": "Naturalista"
+    },
+    {
+      "level": 17,
+      "minXp": 2480,
+      "unlock": null,
+      "title": "Naturalista"
+    },
+    {
+      "level": 18,
+      "minXp": 2720,
+      "unlock": "museo",
+      "title": "Naturalista"
+    },
+    {
+      "level": 19,
+      "minXp": 2970,
+      "unlock": null,
+      "title": "Naturalista"
+    },
+    {
+      "level": 20,
+      "minXp": 3230,
+      "unlock": "costa",
+      "title": "Guardián"
+    },
+    {
+      "level": 21,
+      "minXp": 3500,
+      "unlock": null,
+      "title": "Guardián"
+    },
+    {
+      "level": 22,
+      "minXp": 3780,
+      "unlock": "planeador",
+      "title": "Guardián"
+    },
+    {
+      "level": 23,
+      "minXp": 4070,
+      "unlock": null,
+      "title": "Guardián"
+    },
+    {
+      "level": 24,
+      "minXp": 4370,
+      "unlock": null,
+      "title": "Guardián"
+    },
+    {
+      "level": 25,
+      "minXp": 4680,
+      "unlock": "estacion_cronos",
+      "title": "Guardián"
+    },
+    {
+      "level": 26,
+      "minXp": 5000,
+      "unlock": null,
+      "title": "Guardián"
+    },
+    {
+      "level": 27,
+      "minXp": 5330,
+      "unlock": null,
+      "title": "Guardián"
+    },
+    {
+      "level": 28,
+      "minXp": 5670,
+      "unlock": null,
+      "title": "Guardián"
+    },
+    {
+      "level": 29,
+      "minXp": 6020,
+      "unlock": null,
+      "title": "Guardián"
+    },
+    {
+      "level": 30,
+      "minXp": 6380,
+      "unlock": "insignia_leyenda",
+      "title": "Leyenda"
+    }
+  ]
+}

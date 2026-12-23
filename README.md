@@ -30,6 +30,7 @@ Otros comandos:
 | Recoger / beber / comer | E | ✋ |
 | Agacharse | C | ⤓ |
 | Pausa y opciones | Esc / P | ⏸ |
+| Foto para la Dinopedia | R | 📷 (aparece al mirar a un dinosaurio ya avistado) |
 
 ## Qué incluye la Etapa 1
 - Selva de 640 × 640 m: terreno irregular, colinas, cordillera que limita el mapa, río vadeable, lagunas, claro inicial.
@@ -108,6 +109,8 @@ No se ha medido el rendimiento en un celular físico.
 ## Pruebas automáticas
 
 - `npm run test:names`: 65 casos del filtro de nombres.
+- `npm run test:journal`: 21 pruebas del diario (Dinopedia, expediciones y recompensas sin duplicar).
+- `npm run dev`, y luego `node tests/e2e-journal.cjs`: 21 comprobaciones del recorrido avistar → foto → expedición → guardar → volver a abrir.
 - `npm run dev`, y luego `node tests/e2e-profiles.cjs`: 24 comprobaciones en Chromium con Playwright, incluido cerrar y volver a abrir el navegador.
 - `npm run dev`, y luego `node tests/e2e-shelter.cjs`: 23 comprobaciones de la Etapa 2 (hojas, refugio, noche, dormir, desmayo y guardado).
 
@@ -171,3 +174,10 @@ Roca y dos árboles de Poly Haven convertidos desde Blender a GLB ligeros (`publ
 - Técnica: conexiones directas entre navegadores (WebRTC) con [PeerJS](https://peerjs.com/) y su servidor gratuito para encontrar la sala; quien crea la sala reparte los mensajes. Si quien creó la sala sale, la sala se cierra. Los dinosaurios todavía no se sincronizan: cada uno ve los suyos.
 - Dentro de Claude (archivo único) el visor puede bloquear la conexión: para jugar con amigos usa https://jurassic-lost.github.io.
 - Prueba: `node tests/e2e-multiplayer.cjs` (abre 3 navegadores y su propio servidor de salas local).
+
+## Diario del explorador: Dinopedia y expediciones (reconstrucción, entrega 1)
+
+Primera entrega del plan de reconstrucción para la versión familiar y Android (ver `docs/reconstruccion/`).
+En el menú de pausa: **📖 Dinopedia** (10 especies con datos reales; se avistan al acercarse y se completan con una foto 📷) y **🎒 Expediciones** (16 encargos opcionales, 3 sugeridos, ninguno caduca). Cada recompensa se da una sola vez aunque se repita o se recargue la partida. Las partidas antiguas conservan sus dinosaurios descubiertos sin cobrar la experiencia otra vez.
+Detalles: `docs/reconstruccion/AUDITORIA.md` y `docs/reconstruccion/ENTREGA-1.md`.
+

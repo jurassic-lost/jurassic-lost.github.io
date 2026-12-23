@@ -110,6 +110,8 @@ export interface GameSave {
   genesis?: import('../genesis/state').GenesisState;
   /** Historia (capítulo 1 en adelante). Las partidas anteriores no lo tienen: se crea vacío. */
   story?: import('../story/Story').StoryState;
+  /** Diario del explorador: Dinopedia, expediciones y recompensas ya dadas. Las partidas anteriores no lo tienen. */
+  journal?: import('../progress/journal').JournalState;
   world: {
     region: string;
     pos: [number, number, number];
