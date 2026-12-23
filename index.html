@@ -94,10 +94,12 @@
 
   <div id="start-screen" class="screen">
     <div id="menu-main" class="panel title-panel">
-      <div class="cover-art" role="img" aria-label="Portada del juego"></div>
       <h1 class="sr-only">JURASSIC LOST</h1>
       <h2 class="sr-only">Atrapado en el tiempo</h2>
       <div id="loading">Generando la selva…</div>
+      <div class="hub-grid">
+      <div class="hub-hero">
+      <div class="cover-art" role="img" aria-label="Portada del juego"></div>
       <div id="welcome" class="hidden">
         <h3>BIENVENIDO DE NUEVO, EXPLORADOR</h3>
         <div class="welcome-card">
@@ -110,13 +112,27 @@
           </div>
         </div>
       </div>
+      <button id="btn-continue" class="primary hidden">📖 HISTORIA: CONTINUAR</button>
+      </div>
+      <div id="hub-side" class="hidden">
+        <div class="hub-level" role="group" aria-label="Nivel del explorador">
+          <b id="hub-level">Nivel 1</b>
+          <div class="hub-bar"><i id="hub-level-bar"></i></div>
+          <span id="hub-level-xp">0 / 100</span>
+        </div>
+        <div class="hub-tiles">
+          <button id="hub-expeditions" class="tile"><span class="tile-art art-expediciones" aria-hidden="true"></span><span class="tile-name">Expediciones</span><small id="hub-expeditions-info"></small></button>
+          <button id="hub-dinopedia" class="tile"><span class="tile-art art-dinopedia" aria-hidden="true"></span><span class="tile-name">Dinopedia</span><small id="hub-dinopedia-info"></small></button>
+          <button id="hub-explorer" class="tile"><span class="tile-art art-explorador" aria-hidden="true"></span><span class="tile-name">Explorador</span><small id="hub-explorer-info"></small></button>
+          <button id="btn-character" class="tile"><span class="tile-art"><img id="hub-char-img" alt="" /></span><span class="tile-name">Mi personaje</span><small>Ropa y colores</small></button>
+        </div>
+      </div>
+      </div>
       <div id="menu-buttons" class="hidden">
-        <button id="btn-continue" class="primary">📖 HISTORIA: CONTINUAR</button>
         <button id="btn-open-world" class="hidden">🌍 MUNDO ABIERTO (con amigos)</button>
         <button id="btn-genesis" class="hidden">🏙️ PROYECTO GÉNESIS (demo)</button>
         <button id="btn-new">NUEVA AVENTURA</button>
-        <button id="btn-character">MI PERSONAJE</button>
-        <button id="btn-settings">CONFIGURACIÓN</button>
+        <button id="btn-settings">⚙️ CONFIGURACIÓN</button>
       </div>
       <div id="profile-slots" class="hidden"></div>
       <p id="storage-warn" class="warn hidden">Este navegador no permite guardar datos: tu progreso se perderá al cerrar.</p>
